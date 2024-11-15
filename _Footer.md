@@ -167,26 +167,24 @@ La red 2001:1200:A11:: / 48 necesita 4 VLANs, para esto se usa / 64, la recomend
 Respecto al proceso de configuración del DNS, primero se le asigna de forma estática su IP, 2001:1200:C11:1::20, la cual es la que se pone para configurar el DNS server en los dispositivos con el DHCPv6. Como se muestra en la siguiente imagen, el servicio de DHCP define el dominio como  *www.jnm.net* y lo dirige a 2001:1200:C11:1::10, número que hace referencia al Web Server al ser su IP. Esto es lo que permite modificar el HTML y darle personalización a la página web. Se usa AAAA Record al ser IPv6.
 
 ![Imagen](https://github.com/MariSalas23/REDES_LAB_03/raw/main/dns6.png)
-**Figura 13.** Servidor DNS.
+**Figura 11.** Servidor DNS.
 
 #### HTTP
-Para configurar el servicio de HTTP primero se configuró la dirección IP de forma estática, de acuerdo con la tabla de direccionamiento. Como pertenece a la red de SERVERS, su dirección es 161.130.2.5, perteneciendo a la red 161.132.130.0 / 28. La máscara fue seleccionada para permitir 10 host, como indicaba el laboratorio. Finalmente, se modifica el index.html para que muestre la página personalizada que aparece en la *Figura 2*.
+Para configurar el servicio de HTTP primero se configuró la dirección IP de forma estática, de acuerdo con la tabla de direccionamiento. Como pertenece a la red de SERVERS, su dirección es 2001:1200:C11:1::10 / 64. Finalmente, se modifica el index.html para que muestre la página personalizada que aparece en la *Figura 5*.
 
-![Imagen]()
-**Figura 14.** HTTP.
+![Imagen](https://github.com/MariSalas23/REDES_LAB_03/raw/main/http6.png)
+**Figura 12.** HTTP.
 
-Los servicios DNS y HTTP demuestran ser exitosos y tienen el comportamiento esperado. Lo anterior se debe a que existe la debida conexión entre el servidor web y el servidor DNS, como se evidencia en la simulación. Además, se logra visualizar la página web como se ve en la *Figura 2* al ingresar, desde un PC por medio del web browser, *www.jnm.net*, que es la dirección creada a partir de las iniciales de los integrantes.
+Los servicios DNS y HTTP demuestran ser exitosos y tienen el comportamiento esperado. Lo anterior se debe a que existe la debida conexión entre el servidor web y el servidor DNS, como se evidencia en la simulación. Además, se logra visualizar la página web como se ve en la *Figura 5* al ingresar, desde un PC por medio del web browser, *www.jnm.net*, que es la dirección creada a partir de las iniciales de los integrantes.
 
-![Imagen]()
-**Figura 15.** Conexión entre DNS y HTTP.
+![Imagen](https://github.com/MariSalas23/REDES_LAB_03/raw/main/cone1.png)
+**Figura 13.** Conexión entre DNS y HTTP.
 
 #### DHCPv6 Sateful
-Continuando con el DHCP, se configura de manera estática su dirección IP, la cual pertenece a la red SOHO. Cada VLAN tiene su propio default gateway y dirección IP de inicio (con su respectiva máscara delimitada en la tabla), aunque comparten DNS Server (161.130.2.4) y WLC  (172.17.55.5). Todo esto se puede ver en la *Figura 3*, que aparece al inicio de la wiki. Finalmente, en R_SOHO se asignó como IP helper la dirección 172.17.55.2, haciendo referencia al servidor DHCP. La configuración del servicio se puede evidenciar con la conexión entre el servidor de DHCP y los diferentes dispositivos. 
+Cada VLAN tiene su propio default gateway, aunque comparten DNS Server (2001:1200:C11:1::20). Todo esto se puede ver en la *Figura 2*, que aparece al inicio de la wiki. La configuración del servicio se puede evidenciar con la conexión entre el servidor de DHCP y los diferentes dispositivos. Al tener estado es posible ver en la *Figura 8* el resultado de *show ipv6 dhcp pool*
 
-![Imagen]()
-**Figura 16.** Conexión entre Servidor DHCP y dispositivos.
-
-La *Figura 3* también muestra una captura de cómo se le asigna al PC su dirección IP por medio del DHCP con éxito, demostrando una buena conexión, tanto a nivel físico como lógico, entre los dispositivos. Es decir, con una correcta comunicación gracias a las VLANs, su configuración en los diferentes switches, y buen manejo del R_SOHO.
+![Imagen](https://github.com/MariSalas23/REDES_LAB_03/raw/main/cone.png)
+**Figura 14.** Conexión entre Servidor DHCP y dispositivos.
 
 #### SLAAC
 
