@@ -110,8 +110,7 @@ de la configuración realizada. Hint. Tunneling VPN con IPsec. ¿Dónde se deben
 
 - **(8)** No se utilizó otro servicio adicional.
 
-- **(9)** Se desarrolló la aplicación con Python en la ventana "Programming" de los PCs y el servidor Tracker, utilizando TCP (Transmission Control Protocol). La aplicación se puede ver en Desktop como Tracker Dashboard. El sistema computo, PC4, ubicado en la Intranet BOG, utiliza una aplicación “Tracker App” que se ejecuta internamente para monitorizar la temperatura y velocidad de reloj del procesador. Las mediciones de temperatura y velocidad de reloj son generadas aleatoriamente dentro de un rango de 30°C y 50°C, y 3.5 GHz y 4.0 GHz, respectivamente. Las mediciones capturadas por la “Tracker App” son enviadas al servidor “Tracker Server”, ubicado en el DMZ, cada segundo. La
-aplicación “Tracker Dashboard” permite al técnico visualizar las mediciones capturadas y las alertas generadas al superar los 40°C y/o 3.5 GHz. Las siguientes imágenes muestran el código y el resultado en consola:
+- **(9)** Se desarrolló la aplicación con Python en la ventana "Programming" de los PCs y el servidor Tracker, utilizando TCP (Transmission Control Protocol). La aplicación se puede ver en Desktop como Tracker Dashboard. El sistema computo, PC4, ubicado en la Intranet BOG, utiliza una aplicación “Tracker App” que se ejecuta internamente para monitorizar la temperatura y velocidad de reloj del procesador. Las mediciones de temperatura y velocidad de reloj son generadas aleatoriamente dentro de un rango de 30°C y 50°C, y 3.5 GHz y 4.0 GHz, respectivamente. Las mediciones capturadas por la “Tracker App” son enviadas al servidor “Tracker Server”, ubicado en el DMZ, cada segundo. La aplicación “Tracker Dashboard” permite al técnico visualizar las mediciones capturadas y las alertas generadas al superar los 40°C y/o 3.5 GHz. Las siguientes imágenes muestran el código y el resultado en consola:
 
 ![Imagen](https://github.com/MariSalas23/REDES_LAB_03/raw/main/app3.png)
 **Figura 10.** Consola de los tres dispositivos involucrados en el funcionamiento de la aplicación.
@@ -184,15 +183,29 @@ Los servicios DNS y HTTP demuestran ser exitosos y tienen el comportamiento espe
 Cada VLAN tiene su propio default gateway, aunque comparten DNS Server (2001:1200:C11:1::20). Todo esto se puede ver en la *Figura 2*, que aparece al inicio de la wiki. La configuración del servicio se puede evidenciar con la conexión entre el servidor de DHCP y los diferentes dispositivos. Al tener estado es posible ver en la *Figura 8* el resultado de *show ipv6 dhcp pool*
 
 ![Imagen](https://github.com/MariSalas23/REDES_LAB_03/raw/main/cone.png)
-**Figura 14.** Conexión entre Servidor DHCP y dispositivos.
+**Figura 14.** Conexión entre Servidor DHCPv6 y dispositivos.
 
 #### SLAAC
+En la *Figura 6* se puede ver como se accede a este servicio con éxito. En este caso, no hay un servidor y tampoco hay trazabilidad de a qué dispositivos se le asignan las IPs. En general, se suele recomendar hacerlo DHCPv6 Stateful, pero al no tener un servidor, se opta por este método que es más simple y cuenta con una configuración más sencilla.
+
+![Imagen](https://github.com/MariSalas23/REDES_LAB_03/raw/main/ping.png)
+**Figura 15.** Ping entre Intranet MAD.
 
 #### SNMP
 
+Su funcionamiento se demuestra en la *Figura 4* y en la *Figura 9*. La comunidad RO se llama 'public', mientras que la comunidad RW tiene el nombre de 'private'. En los ejemplos que se muestran se hace la configuración remota de los routers. Este servicio está disponible tanto para la Intranet MAD como para la Intranet BOG. En la siguiente imagen se ve el tráfico que realiza el servicio.
+
+![Imagen](https://github.com/MariSalas23/REDES_LAB_03/raw/main/snmp6.png)
+**Figura 16.** Captura simulador de Packet Tracer.
+
 #### Aplicación Tracker
+Como se muestra en la *Figura 10*, se desarrolló la aplicación con Python en la ventana "Programming" de los PCs y el servidor Tracker, utilizando TCP (Transmission Control Protocol). La aplicación se puede ver en Desktop como Tracker Dashboard. El sistema computo, PC4, ubicado en la Intranet BOG, utiliza una aplicación “Tracker App” que se ejecuta internamente para monitorizar la temperatura y velocidad de reloj del procesador. Las mediciones de temperatura y velocidad de reloj son generadas aleatoriamente dentro de un rango de 30°C y 50°C, y 3.5 GHz y 4.0 GHz, respectivamente. Las mediciones capturadas por la “Tracker App” son enviadas al servidor “Tracker Server”, ubicado en el DMZ, cada segundo. La aplicación “Tracker Dashboard” permite al técnico visualizar las mediciones capturadas y las alertas generadas al superar los 40°C y/o 3.5 GHz. Este punto también se explica con mayor detalle en el *numeral 4)*.
 
 #### Enrutamiento
+Se configura OSPF en los routers ISP_BOG, ISP_FL e ISP_ESP. Por otra parte, se configura EIGRP en ISP_BOG, ISP_NET e ISP_ESP. A continuación se muestra la confirmación en la simulación.
+
+![Imagen](https://github.com/MariSalas23/REDES_LAB_03/raw/main/t.png)
+**Figura 17.** Conexión entre los routers de Internet (IPv4).
 
 ### 3) Evalúe el flujo bidireccional de datos generado por la solución de seguimiento remoto de paciente desde la aplicación “Tracker App”, pasando por la “Tracker Replay” y finalizando, en la aplicación “Tracker Dashboard”. Justifique su análisis utilizando capturas con el simulador y los filtros de paquetes de Cisco Packet Tracer.
 
