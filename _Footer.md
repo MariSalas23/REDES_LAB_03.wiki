@@ -244,4 +244,4 @@ Se recomienda trabajar utilizando comandos como *show interfaces*, *show vlan br
 
 [2] "Configuración de TUNNEL GRE IPV6 Sobre IPV4 en Packet tracer 7.2.2", YouTube, 2020. [Online]. Disponible: https://www.youtube.com/watch?v=474pi7GAD-o. [Accessed: 12-Nov-2024].
 
-[3] "Cisco Packet Tracer – video 8: Redistribucion de rutas protocolos EIGRP-OSPF [paso a paso]", YouTube, 2020. [Online]. Disponible: https://www.youtube.com/watch?v=YbY2dPg2UNU. [Accessed: 12-Nov-2024].
+[3] "Cisco Packet Tracer – video 8: Redistribución de rutas protocolos EIGRP-OSPF [paso a paso]", YouTube, 2020. [Online]. Disponible: https://www.youtube.com/watch?v=YbY2dPg2UNU. [Accessed: 12-Nov-2024].
